@@ -4,9 +4,8 @@
 
 ### Changed
 
-- Replace `@eliware/openai` with the official OpenAI Node SDK.
-- Apply the approved package description and keywords.
-- Upgrade dependencies and migrate modules to default exports.
+- Use the official OpenAI Node SDK for translation requests.
+- Update the package description and keywords to identify locale JSON and Discord command translation.
 
 ## 15.1.1 — 2026-11-05
 

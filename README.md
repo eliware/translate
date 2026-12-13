@@ -31,11 +31,11 @@ Use Node.js 26 or later. Create an OpenAI API key before a write run.
 
 ## Setup
 
-Install the package with `npm install -g @eliware/translate`. Copy `.env.example` to `.env` and set `OPENAI_API_KEY`.
+Install the package with `npm install -g @eliware/translate`. For a write run, create `.env` in the installed package root and set `OPENAI_API_KEY`. Read the [user guide](docs/user-guide.md) for global and local install paths.
 
 ## Usage
 
-Run `translate --dry-run` to list target files. Run `translate --yes` to send requests and write translations.
+From the target repository root, run `translate --dry-run` to list target files. Run `translate --yes` to send requests and write translations.
 Use `translate --file path/to/commands.json --yes` to translate one command manifest. Read the [user guide](docs/user-guide.md) and [release notes](RELEASE_NOTES.md).
 
 ## Development
