@@ -1,4 +1,4 @@
-import { mergeCommandFields } from "../../src/command/fields.mjs";
+import mergeCommandFields from "../../src/command/fields.mjs";
 
 describe("mergeCommandFields", () => {
   it("returns a non-record source unchanged", () => {

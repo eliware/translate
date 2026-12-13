@@ -1,16 +1,15 @@
 import path from "node:path";
 import fs from "node:fs/promises";
 import { log } from "@eliware/common";
-import { loadRuntimeConfig } from "./config.mjs";
-import { translateLocale } from "./worker.mjs";
-import { createProgressBar } from "./progress.mjs";
-import { locales as supportedLocales } from "./locales.mjs";
-import { runLocaleMode } from "./locale/mode.mjs";
-import { runCommandMode } from "./command/mode.mjs";
-import { createErrorWriter } from "./cli/error.mjs";
-import { selectTranslationMode } from "./mode-selector.mjs";
+import loadRuntimeConfig from "./config.mjs";
+import translateLocale from "./worker.mjs";
+import createProgressBar from "./progress.mjs";
+import supportedLocales from "./locales.mjs";
+import runLocaleMode from "./locale/mode.mjs";
+import runCommandMode from "./command/mode.mjs";
+import selectTranslationMode from "./mode-selector.mjs";
 
-export async function runTranslate({
+async function runTranslate({
   fsDep = fs,
   pathDep = path,
   processDep = process,
@@ -29,7 +28,7 @@ export async function runTranslate({
   commandFile,
 } = {}) {
   const previewOnly = dryRun || !yes;
-  const writeError = createErrorWriter(logDep);
+  const writeError = (message) => logDep.error(message.trim());
   const config = await loadRuntimeConfig({
     fsDep,
     pathDep,
@@ -79,3 +78,5 @@ export async function runTranslate({
     writeDebug,
   });
 }
+
+export default runTranslate;

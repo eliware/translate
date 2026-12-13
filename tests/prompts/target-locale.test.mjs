@@ -1,4 +1,4 @@
-import { setTargetLocale } from "../../src/prompts/target-locale.mjs";
+import setTargetLocale from "../../src/prompts/target-locale.mjs";
 
 describe("setTargetLocale", () => {
   it("replaces locale markers in text parts", () => {

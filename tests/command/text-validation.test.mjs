@@ -1,4 +1,4 @@
-import { validateCommandText } from "../../src/command/text-validation.mjs";
+import validateCommandText from "../../src/command/text-validation.mjs";
 
 describe("validateCommandText", () => {
   it("checks text and localization values in nested command options", () => {

@@ -1,6 +1,6 @@
 import path from "node:path";
 import { jest } from "@jest/globals";
-import { loadRuntimeConfig } from "../src/config.mjs";
+import loadRuntimeConfig from "../src/config.mjs";
 
 function setup({ apiKey = "key", readable = true } = {}) {
   const fsDep = {

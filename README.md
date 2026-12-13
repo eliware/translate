@@ -2,7 +2,7 @@
 
 ## @eliware/translate [![npm](https://img.shields.io/npm/v/@eliware/translate)](https://www.npmjs.com/package/@eliware/translate) [![License](https://img.shields.io/github/license/eliware/translate)](https://github.com/eliware/translate/blob/main/LICENSE) [![CI](https://github.com/eliware/translate/actions/workflows/ci.yaml/badge.svg)](https://github.com/eliware/translate/actions/workflows/ci.yaml)
 
-A CLI for translating locale files and Discord application command manifests with OpenAI.
+Translates locale JSON files and Discord command manifests with OpenAI through a Node.js command-line tool.
 
 ## Table of Contents
 
@@ -15,7 +15,6 @@ A CLI for translating locale files and Discord application command manifests wit
 - [Troubleshooting](#troubleshooting)
 - [Security](#security)
 - [Configuration](#configuration)
-- [Operations](#operations)
 - [Commands](#commands)
 - [Exit codes](#exit-codes)
 - [Support](#support)
@@ -24,7 +23,7 @@ A CLI for translating locale files and Discord application command manifests wit
 
 ## Features
 
-Translate Discord locale JSON files or application command manifests with OpenAI.
+Translate locale JSON files and Discord application command manifests with OpenAI. Preview target files before a write run.
 
 ## Requirements
 
@@ -32,46 +31,53 @@ Use Node.js 26 or later. Create an OpenAI API key before a write run.
 
 ## Setup
 
-Install `@eliware/translate` globally with `npm install --global @eliware/translate` or locally with `npm install @eliware/translate`. Set `OPENAI_API_KEY` in an `.env` file in the installed package root.
+Install the package with `npm install -g @eliware/translate`. Copy `.env.example` to `.env` and set `OPENAI_API_KEY`.
 
 ## Usage
 
-Run the CLI from the target repository root. Read the [user guide](docs/user-guide.md) for setup, modes, options, and file changes. Read [release notes](RELEASE_NOTES.md) for package changes.
+Run `translate --dry-run` to list target files. Run `translate --yes` to send requests and write translations.
+Use `translate --file path/to/commands.json --yes` to translate one command manifest. Read the [user guide](docs/user-guide.md) and [release notes](RELEASE_NOTES.md).
 
 ## Development
 
-Read the [documentation index](docs/README.md) and [specifications index](specs/README.md) before you change repository files.
+Read [AGENTS.md](AGENTS.md), [the documentation index](docs/README.md), and [the specifications index](specs/README.md) before you change files.
+Keep locale and command prompts in the repository root. Write generated translations in the target repository.
 
 ## Testing
 
-Run `npm test` for aggregate validation.
+Run `npm test` before handoff. It runs repository checks through `eliware-test`.
 
 ## Troubleshooting
 
-Use `--debug` to show error details. Check the input JSON and the installed package `.env` file when a write run fails.
+If the CLI reports a missing API key, set `OPENAI_API_KEY` in `.env`.
+If a manifest fails validation, check the command fields and localization keys against Discord rules.
 
 ## Security
 
-The CLI sends source JSON and prompt text to OpenAI. Send only data that you can share with OpenAI. Keep API keys out of source control.
+The CLI sends source JSON and prompt text to OpenAI. Send only data that you can share with OpenAI.
+Keep API keys and private locale data out of Git.
 
 ## Configuration
 
-Write runs require `OPENAI_API_KEY` and an `.env` file in the installed package root. A preview does not read `.env` or require the API key. Locale mode reads `prompt.json`. Command mode reads `prompt-commands.json`.
-
-## Operations
-
-Run `translate --dry-run` before a write run. Add `--yes` to send requests and write files. Locale mode writes translated locale files and leaves `en-US.json` unchanged. Command mode overwrites valid command manifests, or only the manifest selected with `--file`. The CLI does not write files when you add `--dry-run`.
+Set `OPENAI_API_KEY` in `.env`. The value has no default and is required for write runs.
+Preview runs do not require an API key. The CLI reads `.env` from the package root.
 
 ## Commands
 
-Run `translate --help` to show usage. Run `translate --version` to show the installed package version. Run `translate` without arguments to show help. The CLI has no subcommands or pass-through arguments. No delimiter is required.
+| Command                         | Purpose                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------- |
+| `translate --help`              | Show usage without reading configuration or calling OpenAI.               |
+| `translate --version`           | Show the package version without reading configuration or calling OpenAI. |
+| `translate --dry-run`           | List target files without API calls or writes.                            |
+| `translate --yes`               | Translate detected locale files or command manifests and write results.   |
+| `translate --file <path> --yes` | Translate one command manifest.                                           |
+| `translate --debug`             | Show details for translation errors.                                      |
+
+Add `--yes` before a write run. The CLI reports invalid arguments and exits with code `1`.
 
 ## Exit codes
 
-| Code | Meaning                                               |
-| ---- | ----------------------------------------------------- |
-| `0`  | The command completed successfully.                   |
-| `1`  | Setup, input, translation, or file processing failed. |
+The CLI exits with code `0` when it completes or shows help and version information. It exits with code `1` when configuration or translation fails.
 
 ## Support
 

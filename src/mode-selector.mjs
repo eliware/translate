@@ -1,4 +1,4 @@
-export async function selectTranslationMode({ fsDep, pathDep, cwd }) {
+async function selectTranslationMode({ fsDep, pathDep, cwd }) {
   try {
     await fsDep.access(pathDep.join(cwd, "en-US.json"));
     return "locale";
@@ -6,3 +6,5 @@ export async function selectTranslationMode({ fsDep, pathDep, cwd }) {
     return "command";
   }
 }
+
+export default selectTranslationMode;

@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { loadPrompt } from "../src/prompt.mjs";
+import loadPrompt from "../src/prompt.mjs";
 import "../test-fixtures/prompt-default.test.mjs";
 
 describe("loadPrompt", () => {

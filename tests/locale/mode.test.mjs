@@ -1,4 +1,4 @@
-import { runLocaleMode } from "../../src/locale/mode.mjs";
+import runLocaleMode from "../../src/locale/mode.mjs";
 
 function setup({
   source = '{"en":"Hello"}',

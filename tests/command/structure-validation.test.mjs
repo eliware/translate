@@ -1,4 +1,4 @@
-import { validateCommandStructure } from "../../src/command/structure-validation.mjs";
+import validateCommandStructure from "../../src/command/structure-validation.mjs";
 
 describe("validateCommandStructure", () => {
   it("requires command and option records", () => {

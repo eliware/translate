@@ -1,11 +1,11 @@
 import { jest } from "@jest/globals";
-import { callOpenAI } from "../src/openai.mjs";
 
 const defaultCreate = jest.fn().mockResolvedValue({ output_text: "default" });
 const defaultOpenAI = jest
   .fn()
   .mockImplementation(() => ({ responses: { create: defaultCreate } }));
-jest.unstable_mockModule("@eliware/openai", () => ({ createOpenAI: defaultOpenAI }));
+jest.unstable_mockModule("openai", () => ({ default: defaultOpenAI }));
+const { default: callOpenAI } = await import("../src/openai.mjs");
 
 describe("OpenAI module", () => {
   it("exports the API call", () => {
@@ -39,7 +39,7 @@ describe("OpenAI module", () => {
       promptObj,
       targetLocale: "fr",
       apiKey: "key",
-      createOpenAIDep: mockOpenAI,
+      OpenAIDep: mockOpenAI,
     });
     expect(mockOpenAI).toHaveBeenCalledWith({ apiKey: "key" });
     expect(mockCreate).toHaveBeenCalledWith({
@@ -71,7 +71,7 @@ describe("OpenAI module", () => {
       promptObj: { messages: [] },
       targetLocale: "fr",
       apiKey: "key",
-      createOpenAIDep: OpenAI,
+      OpenAIDep: OpenAI,
     });
     expect(create).toHaveBeenCalled();
   });

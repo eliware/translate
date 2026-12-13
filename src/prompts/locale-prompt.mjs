@@ -1,6 +1,6 @@
-import { replaceJsonMarkers } from "./json-marker.mjs";
+import replaceJsonMarkers from "./json-marker.mjs";
 
-export function injectLocaleJson(promptObj, json) {
+function injectLocaleJson(promptObj, json) {
   if (!promptObj || !Array.isArray(promptObj.messages)) return false;
   const replaced = replaceJsonMarkers(promptObj.messages, json, true);
   if (replaced) return true;
@@ -9,3 +9,5 @@ export function injectLocaleJson(promptObj, json) {
   first.text = json;
   return true;
 }
+
+export default injectLocaleJson;

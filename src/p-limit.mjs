@@ -1,6 +1,6 @@
 // Simple p-limit implementation for concurrency control
 // Export as default for easy mocking in tests
-export default function pLimit(concurrency) {
+function pLimit(concurrency) {
   const queue = [];
   let activeCount = 0;
 
@@ -23,4 +23,5 @@ export default function pLimit(concurrency) {
     });
 }
 // For Jest: allow named export for mocking
-export { pLimit };
+
+export default pLimit;

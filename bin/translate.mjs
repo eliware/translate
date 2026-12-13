@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 import { log, registerHandlers, registerSignals } from "@eliware/common";
 import packageData from "../package.json" with { type: "json" };
-import { parseArgs } from "../src/cli/args.mjs";
-import { getInformationalOutput } from "../src/cli/informational.mjs";
-import { runTranslate } from "../src/main.mjs";
+import parseArgs from "../src/cli/args.mjs";
+import getInformationalOutput from "../src/cli/informational.mjs";
+import runTranslate from "../src/main.mjs";
 
 const args = process.argv.slice(2);
 async function run(options) {

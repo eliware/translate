@@ -1,6 +1,6 @@
 import { jest } from "@jest/globals";
 import { log } from "@eliware/common";
-import { runTranslate } from "../src/main.mjs";
+import runTranslate from "../src/main.mjs";
 
 function setup({ localeMode = true, envExists = true, apiKey = "key" } = {}) {
   const writes = [];

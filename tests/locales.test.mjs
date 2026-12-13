@@ -1,4 +1,4 @@
-import { locales } from "../src/locales.mjs";
+import locales from "../src/locales.mjs";
 
 describe("supported locales", () => {
   it("includes Discord locale IDs", () => {

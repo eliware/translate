@@ -1,4 +1,4 @@
-import pLimit, { pLimit as namedPLimit } from "../src/p-limit.mjs";
+import pLimit from "../src/p-limit.mjs";
 
 describe("pLimit", () => {
   it("limits concurrency", async () => {
@@ -17,9 +17,5 @@ describe("pLimit", () => {
     const results = await Promise.all(tasks);
     expect(results).toEqual([0, 1, 2, 3, 4]);
     expect(max).toBeLessThanOrEqual(2);
-  });
-
-  it("named export works", () => {
-    expect(typeof namedPLimit).toBe("function");
   });
 });

@@ -1,6 +1,6 @@
-import { isRecord } from "./record.mjs";
+import isRecord from "./record.mjs";
 
-export function validateContextCommand(command) {
+function validateContextCommand(command) {
   if (!isRecord(command)) return [];
 
   if (
@@ -18,3 +18,5 @@ export function validateContextCommand(command) {
 
   return [];
 }
+
+export default validateContextCommand;

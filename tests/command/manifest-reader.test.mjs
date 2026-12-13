@@ -1,4 +1,4 @@
-import { readCommandManifest } from "../../src/command/manifest-reader.mjs";
+import readCommandManifest from "../../src/command/manifest-reader.mjs";
 
 describe("readCommandManifest", () => {
   it("reads a valid command manifest", async () => {

@@ -1,4 +1,4 @@
-export function setTargetLocale(promptObj, locale) {
+function setTargetLocale(promptObj, locale) {
   for (const message of promptObj?.messages || []) {
     for (const part of message?.content || []) {
       if (part?.type === "text" && typeof part.text === "string") {
@@ -8,3 +8,5 @@ export function setTargetLocale(promptObj, locale) {
   }
   return promptObj;
 }
+
+export default setTargetLocale;

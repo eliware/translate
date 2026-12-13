@@ -1,5 +1,13 @@
 # Release Notes
 
+## 19.0.0 — 2026-12-13
+
+### Changed
+
+- Replace `@eliware/openai` with the official OpenAI Node SDK.
+- Apply the approved package description and keywords.
+- Upgrade dependencies and migrate modules to default exports.
+
 ## 15.1.1 — 2026-11-05
 
 ### Added

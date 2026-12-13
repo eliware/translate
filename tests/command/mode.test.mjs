@@ -1,4 +1,4 @@
-import { runCommandMode } from "../../src/command/mode.mjs";
+import runCommandMode from "../../src/command/mode.mjs";
 
 function setup({ names = ["one.json"], response = '{"ok":true}' } = {}) {
   const files = new Map([
@@ -32,6 +32,27 @@ function setup({ names = ["one.json"], response = '{"ok":true}' } = {}) {
 }
 
 describe("runCommandMode", () => {
+  it("rejects a null command prompt", async () => {
+    const state = setup();
+    state.files.set("prompt-commands.json", "null");
+    await expect(runCommandMode(state.deps)).resolves.toBe(1);
+    expect(state.errors).toContain("Could not inject command JSON into prompt for one.json\n");
+  });
+
+  it("rejects a prompt message without content", async () => {
+    const state = setup();
+    state.files.set("prompt-commands.json", '{"messages":[{}]}');
+    await expect(runCommandMode(state.deps)).resolves.toBe(1);
+    expect(state.errors).toContain("Could not inject command JSON into prompt for one.json\n");
+  });
+
+  it("adds command JSON when the prompt has no marker", async () => {
+    const state = setup();
+    state.files.set("prompt-commands.json", '{"messages":[{"content":[{"text":"Rules"}]}]}');
+    await expect(runCommandMode(state.deps)).resolves.toBe(0);
+    expect(state.writes).toHaveLength(1);
+  });
+
   it("translates detected manifests and formats valid JSON", async () => {
     const state = setup();
     await expect(runCommandMode(state.deps)).resolves.toBe(0);

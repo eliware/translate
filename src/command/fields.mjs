@@ -1,7 +1,7 @@
-import { isRecord } from "./record.mjs";
-import { mergeLocalizations } from "./localizations.mjs";
+import isRecord from "./record.mjs";
+import mergeLocalizations from "./localizations.mjs";
 
-export function mergeCommandFields(source, translated, allowDescriptionLocalizations = true) {
+function mergeCommandFields(source, translated, allowDescriptionLocalizations = true) {
   if (!isRecord(source)) return source;
   const output = { ...source };
   for (const key of ["name", "description"]) {
@@ -19,3 +19,5 @@ export function mergeCommandFields(source, translated, allowDescriptionLocalizat
   }
   return output;
 }
+
+export default mergeCommandFields;

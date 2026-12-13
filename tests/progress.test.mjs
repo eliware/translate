@@ -1,4 +1,4 @@
-import { createProgressBar } from "../src/progress.mjs";
+import createProgressBar from "../src/progress.mjs";
 import "../test-fixtures/progress.test.mjs";
 
 describe("progress module", () => {

@@ -1,6 +1,6 @@
 // Progress UI logic
 // Accepts output stream for testability
-export function createProgressBar(total, output = process.stdout) {
+function createProgressBar(total, output = process.stdout) {
   let completed = 0;
   function update(locale) {
     completed++;
@@ -11,3 +11,5 @@ export function createProgressBar(total, output = process.stdout) {
   }
   return { update };
 }
+
+export default createProgressBar;

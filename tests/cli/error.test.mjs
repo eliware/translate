@@ -1,13 +1,5 @@
 import { jest } from "@jest/globals";
-import { createErrorWriter, writeDebugError } from "../../src/cli/error.mjs";
-
-describe("createErrorWriter", () => {
-  it("trims an error before it writes the error", () => {
-    const error = jest.fn();
-    createErrorWriter({ error })("  Failed.\n");
-    expect(error).toHaveBeenCalledWith("Failed.");
-  });
-});
+import writeDebugError from "../../src/cli/error.mjs";
 
 describe("writeDebugError", () => {
   it("writes the error context and message when debug is active", () => {

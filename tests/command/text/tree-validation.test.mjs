@@ -1,4 +1,4 @@
-import { validateCommandTextTree } from "../../../src/command/text/tree-validation.mjs";
+import validateCommandTextTree from "../../../src/command/text/tree-validation.mjs";
 
 describe("validateCommandTextTree", () => {
   it("ignores values that are not command records", () => {

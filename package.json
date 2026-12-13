@@ -1,16 +1,16 @@
 {
   "name": "@eliware/translate",
-  "version": "15.1.1",
+  "version": "19.0.0",
   "type": "module",
-  "description": "A CLI for translating locale files and Discord application command manifests with OpenAI.",
+  "description": "Translates locale JSON files and Discord command manifests with OpenAI through a Node.js command-line tool.",
   "keywords": [
-    "translate",
-    "translation",
+    "cli",
+    "command-manifests",
     "discord",
-    "locales",
-    "localization",
-    "eliware",
-    "nodejs"
+    "locale-json",
+    "nodejs",
+    "openai",
+    "translation"
   ],
   "private": false,
   "publishConfig": {
@@ -45,12 +45,12 @@
     "node": ">=26"
   },
   "dependencies": {
-    "@eliware/common": "^15.0.1",
-    "@eliware/openai": "^15.0.1",
-    "dotenv": "^18.0.9"
+    "@eliware/common": "^19.0.0",
+    "dotenv": "^18.0.10",
+    "openai": "^7.74.0"
   },
   "devDependencies": {
-    "@eliware/test": "^15.1.0"
+    "@eliware/test": "^19.0.0"
   },
   "jest": {
     "testEnvironment": "node",
@@ -99,7 +99,7 @@
     "url": "https://github.com/eliware/translate/issues"
   },
   "eliware": {
-    "id": "E-1230",
+    "id": "E-2060",
     "apply": [
       "general",
       "application",

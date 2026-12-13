@@ -1,5 +1,7 @@
-import { setTargetLocale } from "./target-locale.mjs";
+import setTargetLocale from "./target-locale.mjs";
 
-export function preparePromptForLocale(promptObj, locale) {
+function preparePromptForLocale(promptObj, locale) {
   return setTargetLocale(JSON.parse(JSON.stringify(promptObj)), locale);
 }
+
+export default preparePromptForLocale;

@@ -1,4 +1,4 @@
-import { validateContextCommand } from "../../src/command/context-validation.mjs";
+import validateContextCommand from "../../src/command/context-validation.mjs";
 
 describe("validateContextCommand", () => {
   it("allows non-record values and context commands without restricted fields", () => {

@@ -1,4 +1,4 @@
-export const locales = [
+const locales = [
   "bg",
   "cs",
   "da",
@@ -31,3 +31,5 @@ export const locales = [
   "zh-CN",
   "zh-TW",
 ];
+
+export default locales;

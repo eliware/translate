@@ -1,4 +1,4 @@
-import { getInformationalOutput } from "../../src/cli/informational.mjs";
+import getInformationalOutput from "../../src/cli/informational.mjs";
 
 describe("getInformationalOutput", () => {
   it("returns help for no arguments and for --help alone", () => {

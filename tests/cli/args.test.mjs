@@ -1,4 +1,4 @@
-import { parseArgs } from "../../src/cli/args.mjs";
+import parseArgs from "../../src/cli/args.mjs";
 
 describe("parseArgs", () => {
   it("returns empty options when no arguments are present", () => {

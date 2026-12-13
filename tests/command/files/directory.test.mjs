@@ -1,4 +1,4 @@
-import { findDirectoryInputs } from "../../../src/command/files/directory.mjs";
+import findDirectoryInputs from "../../../src/command/files/directory.mjs";
 
 describe("findDirectoryInputs", () => {
   it("selects top-level JSON names and builds file paths", async () => {

@@ -1,8 +1,8 @@
-import { readCommandManifest } from "./manifest-reader.mjs";
-import { findDirectoryInputs } from "./files/directory.mjs";
-import { selectCommandFile } from "./files/selected.mjs";
+import readCommandManifest from "./manifest-reader.mjs";
+import findDirectoryInputs from "./files/directory.mjs";
+import selectCommandFile from "./files/selected.mjs";
 
-export async function findCommandFiles({ fsDep, pathDep, cwd, file }) {
+async function findCommandFiles({ fsDep, pathDep, cwd, file }) {
   const files = [];
   const selection = file
     ? selectCommandFile({ pathDep, cwd, file })
@@ -18,3 +18,5 @@ export async function findCommandFiles({ fsDep, pathDep, cwd, file }) {
   }
   return { names, files, invalidFiles };
 }
+
+export default findCommandFiles;

@@ -1,8 +1,8 @@
 import { jest } from "@jest/globals";
-import { translateLocale } from "../src/worker.mjs";
+import translateLocale from "../src/worker.mjs";
 
 const defaultCallOpenAI = jest.fn().mockResolvedValue("default-result");
-jest.unstable_mockModule("../src/openai.mjs", () => ({ callOpenAI: defaultCallOpenAI }));
+jest.unstable_mockModule("../src/openai.mjs", () => ({ default: defaultCallOpenAI }));
 
 describe("worker module", () => {
   it("exports the translation worker", () => {

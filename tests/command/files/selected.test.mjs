@@ -1,4 +1,4 @@
-import { selectCommandFile } from "../../../src/command/files/selected.mjs";
+import selectCommandFile from "../../../src/command/files/selected.mjs";
 
 describe("selectCommandFile", () => {
   it("resolves the selected file from the current directory", () => {

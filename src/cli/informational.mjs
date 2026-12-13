@@ -4,10 +4,12 @@ const helpOutput =
   "Use --file to select one command manifest. Use --dry-run to list target files.\n" +
   "Use --yes to send requests and write files. Add --debug to show error details.\n";
 
-export function getInformationalOutput(args, version) {
+function getInformationalOutput(args, version) {
   if (args.length === 0 || (args.length === 1 && args[0] === "--help")) {
     return helpOutput;
   }
   if (args.length === 1 && args[0] === "--version") return `${version}\n`;
   return null;
 }
+
+export default getInformationalOutput;

@@ -1,5 +1,7 @@
-import { validateCommandTextTree } from "./text/tree-validation.mjs";
+import validateCommandTextTree from "./text/tree-validation.mjs";
 
-export function validateCommandText(command) {
+function validateCommandText(command) {
   return validateCommandTextTree(command);
 }
+
+export default validateCommandText;

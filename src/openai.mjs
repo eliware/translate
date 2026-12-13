@@ -1,9 +1,9 @@
-import { preparePromptForLocale } from "./prompts/prepare-target-locale.mjs";
+import preparePromptForLocale from "./prompts/prepare-target-locale.mjs";
+import OpenAI from "openai";
 
-export async function callOpenAI({ promptObj, targetLocale, apiKey, createOpenAIDep } = {}) {
-  const createClient = createOpenAIDep || (await import("@eliware/openai")).createOpenAI;
+async function callOpenAI({ promptObj, targetLocale, apiKey, OpenAIDep = OpenAI } = {}) {
   const { messages } = preparePromptForLocale(promptObj, targetLocale);
-  const client = createClient({ apiKey });
+  const client = new OpenAIDep({ apiKey });
   const response = await client.responses.create({
     model: promptObj.model,
     input: messages.map(({ role, content }) => ({
@@ -19,3 +19,5 @@ export async function callOpenAI({ promptObj, targetLocale, apiKey, createOpenAI
   });
   return response.output_text;
 }
+
+export default callOpenAI;

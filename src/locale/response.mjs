@@ -23,7 +23,7 @@ function hasSameShape(source, translated) {
   return Object.is(source, translated);
 }
 
-export function isLocaleResponse(source, response) {
+function isLocaleResponse(source, response) {
   if (!isRecord(source)) return false;
   try {
     const translated = JSON.parse(response);
@@ -32,3 +32,5 @@ export function isLocaleResponse(source, response) {
     return false;
   }
 }
+
+export default isLocaleResponse;

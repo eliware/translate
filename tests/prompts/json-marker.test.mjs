@@ -1,4 +1,4 @@
-import { replaceJsonMarkers } from "../../src/prompts/json-marker.mjs";
+import replaceJsonMarkers from "../../src/prompts/json-marker.mjs";
 
 describe("replaceJsonMarkers", () => {
   it("replaces the first marker and stops when replaceAll is false", () => {

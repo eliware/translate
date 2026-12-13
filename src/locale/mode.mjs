@@ -1,12 +1,12 @@
-import { injectLocaleJson } from "../prompts/locale-prompt.mjs";
-import { setTargetLocale } from "../prompts/target-locale.mjs";
+import injectLocaleJson from "../prompts/locale-prompt.mjs";
+import setTargetLocale from "../prompts/target-locale.mjs";
 import pLimit from "../p-limit.mjs";
-import { isLocaleResponse } from "./response.mjs";
-import { writeDebugError } from "../cli/error.mjs";
+import isLocaleResponse from "./response.mjs";
+import writeDebugError from "../cli/error.mjs";
 
 const MAX_CONCURRENT_TRANSLATIONS = 5;
 
-export async function runLocaleMode({
+async function runLocaleMode({
   fsDep,
   pathDep,
   processDep,
@@ -114,3 +114,5 @@ export async function runLocaleMode({
   );
   return failed ? 1 : 0;
 }
+
+export default runLocaleMode;

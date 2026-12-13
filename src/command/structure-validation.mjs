@@ -1,4 +1,4 @@
-import { isRecord } from "./record.mjs";
+import isRecord from "./record.mjs";
 
 function collectCommandStructureIssues(command, path, issues) {
   if (!isRecord(command)) {
@@ -16,8 +16,10 @@ function collectCommandStructureIssues(command, path, issues) {
   }
 }
 
-export function validateCommandStructure(command) {
+function validateCommandStructure(command) {
   const issues = [];
   collectCommandStructureIssues(command, "command", issues);
   return issues;
 }
+
+export default validateCommandStructure;

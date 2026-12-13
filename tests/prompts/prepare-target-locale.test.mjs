@@ -1,4 +1,4 @@
-import { preparePromptForLocale } from "../../src/prompts/prepare-target-locale.mjs";
+import preparePromptForLocale from "../../src/prompts/prepare-target-locale.mjs";
 
 describe("preparePromptForLocale", () => {
   it("returns a translated copy and preserves the original prompt", () => {

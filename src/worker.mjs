@@ -1,7 +1,7 @@
 // Worker logic for translation
 // Accepts callOpenAI as dependency for testability
-export async function translateLocale({ locale, promptObj, apiKey, callOpenAIDep } = {}) {
-  const callOpenAIImpl = callOpenAIDep || (await import("./openai.mjs")).callOpenAI;
+async function translateLocale({ locale, promptObj, apiKey, callOpenAIDep } = {}) {
+  const callOpenAIImpl = callOpenAIDep || (await import("./openai.mjs")).default;
   const response = await callOpenAIImpl({
     promptObj,
     targetLocale: locale,
@@ -9,3 +9,5 @@ export async function translateLocale({ locale, promptObj, apiKey, callOpenAIDep
   });
   return response;
 }
+
+export default translateLocale;

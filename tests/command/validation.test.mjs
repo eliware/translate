@@ -1,4 +1,4 @@
-import { validateCommand } from "../../src/command/validation.mjs";
+import validateCommand from "../../src/command/validation.mjs";
 
 describe("validateCommand", () => {
   it("requires a command object", () => {

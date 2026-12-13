@@ -1,4 +1,4 @@
-export function selectCommandFile({ pathDep, cwd, file }) {
+function selectCommandFile({ pathDep, cwd, file }) {
   const filePath = pathDep.resolve(cwd, file);
   const names = [file];
   if (!file.toLowerCase().endsWith(".json")) {
@@ -10,3 +10,5 @@ export function selectCommandFile({ pathDep, cwd, file }) {
   }
   return { names, inputs: [{ name: file, filePath }], invalidFiles: [] };
 }
+
+export default selectCommandFile;

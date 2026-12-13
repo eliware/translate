@@ -1,7 +1,7 @@
-import { isRecord } from "./record.mjs";
-import { mergeCommandFields } from "./fields.mjs";
+import isRecord from "./record.mjs";
+import mergeCommandFields from "./fields.mjs";
 
-export function mergeCommandOptions(source, translated, isRoot = true) {
+function mergeCommandOptions(source, translated, isRoot = true) {
   if (!isRecord(source)) return source;
   const allowsDescriptionLocalizations = !isRoot || (source.type !== 2 && source.type !== 3);
   const output = mergeCommandFields(source, translated, allowsDescriptionLocalizations);
@@ -13,3 +13,5 @@ export function mergeCommandOptions(source, translated, isRoot = true) {
   }
   return output;
 }
+
+export default mergeCommandOptions;

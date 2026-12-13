@@ -1,6 +1,6 @@
-import { isRecord } from "./record.mjs";
+import isRecord from "./record.mjs";
 
-export function mergeLocalizations(source, translated) {
+function mergeLocalizations(source, translated) {
   const localizations = isRecord(source) ? source : {};
   const updates = Object.fromEntries(
     Object.entries(translated).filter(([, value]) => typeof value === "string"),
@@ -11,3 +11,5 @@ export function mergeLocalizations(source, translated) {
     ),
   );
 }
+
+export default mergeLocalizations;

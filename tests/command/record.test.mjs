@@ -1,4 +1,4 @@
-import { isRecord } from "../../src/command/record.mjs";
+import isRecord from "../../src/command/record.mjs";
 
 describe("isRecord", () => {
   it("accepts non-array objects and rejects other values", () => {

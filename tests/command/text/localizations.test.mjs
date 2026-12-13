@@ -1,4 +1,4 @@
-import { collectLocalizationIssues } from "../../../src/command/text/localizations.mjs";
+import collectLocalizationIssues from "../../../src/command/text/localizations.mjs";
 
 describe("collectLocalizationIssues", () => {
   it("checks localization maps and supported locale values", () => {

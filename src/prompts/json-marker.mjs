@@ -1,4 +1,4 @@
-export function replaceJsonMarkers(messages, json, replaceAll = false) {
+function replaceJsonMarkers(messages, json, replaceAll = false) {
   let replaced = false;
   for (const message of messages) {
     for (const part of message?.content || []) {
@@ -12,3 +12,5 @@ export function replaceJsonMarkers(messages, json, replaceAll = false) {
   }
   return replaced;
 }
+
+export default replaceJsonMarkers;

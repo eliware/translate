@@ -1,6 +1,6 @@
-import { isCommandManifest } from "./manifest.mjs";
+import isCommandManifest from "./manifest.mjs";
 
-export async function readCommandManifest({ fsDep, name, filePath }) {
+async function readCommandManifest({ fsDep, name, filePath }) {
   try {
     const raw = await fsDep.readFile(filePath, "utf8");
     const data = JSON.parse(raw);
@@ -15,3 +15,5 @@ export async function readCommandManifest({ fsDep, name, filePath }) {
     };
   }
 }
+
+export default readCommandManifest;

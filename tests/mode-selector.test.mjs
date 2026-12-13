@@ -1,4 +1,4 @@
-import { selectTranslationMode } from "../src/mode-selector.mjs";
+import selectTranslationMode from "../src/mode-selector.mjs";
 
 describe("selectTranslationMode", () => {
   it("selects locale mode when the English source exists", async () => {

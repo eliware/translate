@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import { config as dotenvConfig } from "dotenv";
 import { getCurrentDirname } from "@eliware/common";
 
-export async function loadRuntimeConfig({
+async function loadRuntimeConfig({
   fsDep = fs,
   pathDep = path,
   processDep = process,
@@ -30,3 +30,5 @@ export async function loadRuntimeConfig({
   }
   return { moduleDir, dotenvPath, apiKey };
 }
+
+export default loadRuntimeConfig;

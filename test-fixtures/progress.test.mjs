@@ -1,5 +1,5 @@
 import { jest } from "@jest/globals";
-import { createProgressBar } from "../src/progress.mjs";
+import createProgressBar from "../src/progress.mjs";
 
 describe("createProgressBar", () => {
   it("writes progress to output", () => {

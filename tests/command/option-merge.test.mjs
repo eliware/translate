@@ -1,4 +1,4 @@
-import { mergeCommandOptions } from "../../src/command/option-merge.mjs";
+import mergeCommandOptions from "../../src/command/option-merge.mjs";
 
 describe("mergeCommandOptions", () => {
   it("returns a non-record source unchanged", () => {

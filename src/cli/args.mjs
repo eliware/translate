@@ -1,4 +1,4 @@
-export function parseArgs(values) {
+function parseArgs(values) {
   const options = {};
   for (let index = 0; index < values.length; index += 1) {
     const value = values[index];
@@ -16,3 +16,5 @@ export function parseArgs(values) {
   }
   return { options };
 }
+
+export default parseArgs;

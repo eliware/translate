@@ -1,4 +1,4 @@
-import { mergeLocalizations } from "../../src/command/localizations.mjs";
+import mergeLocalizations from "../../src/command/localizations.mjs";
 
 describe("mergeLocalizations", () => {
   it("drops malformed source values and non-text translations", () => {

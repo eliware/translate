@@ -1,11 +1,10 @@
-import { isRecord } from "../record.mjs";
-import { collectLocalizationIssues } from "./localizations.mjs";
-import { collectCommandNameIssues, collectTextIssues } from "./values.mjs";
+import isRecord from "../record.mjs";
+import collectLocalizationIssues from "./localizations.mjs";
+import validateText from "./values.mjs";
 
 function collectCommandTextIssues(command, path, issues, isChatInput) {
   if (!isRecord(command)) return;
-  if (isChatInput) collectCommandNameIssues(command.name, `${path}.name`, issues);
-  else collectTextIssues(command.name, `${path}.name`, 32, issues);
+  validateText(command.name, `${path}.name`, 32, issues, isChatInput);
   collectLocalizationIssues(
     command.name_localizations,
     `${path}.name_localizations`,
@@ -14,7 +13,7 @@ function collectCommandTextIssues(command, path, issues, isChatInput) {
     isChatInput,
   );
   if (Object.hasOwn(command, "description")) {
-    collectTextIssues(command.description, `${path}.description`, 100, issues);
+    validateText(command.description, `${path}.description`, 100, issues);
   }
   collectLocalizationIssues(
     command.description_localizations,
@@ -29,8 +28,10 @@ function collectCommandTextIssues(command, path, issues, isChatInput) {
   }
 }
 
-export function validateCommandTextTree(command) {
+function validateCommandTextTree(command) {
   const issues = [];
   collectCommandTextIssues(command, "command", issues, isRecord(command) && command.type === 1);
   return issues;
 }
+
+export default validateCommandTextTree;

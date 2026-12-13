@@ -1,8 +1,8 @@
-import { mergeCommandOptions } from "./option-merge.mjs";
-import { isRecord } from "./record.mjs";
-import { validateCommand } from "./validation.mjs";
+import mergeCommandOptions from "./option-merge.mjs";
+import isRecord from "./record.mjs";
+import validateCommand from "./validation.mjs";
 
-export function formatCommandResponse(result, source) {
+function formatCommandResponse(result, source) {
   let translated;
   try {
     translated = JSON.parse(result);
@@ -18,3 +18,5 @@ export function formatCommandResponse(result, source) {
   }
   return JSON.stringify(output, null, 2);
 }
+
+export default formatCommandResponse;
