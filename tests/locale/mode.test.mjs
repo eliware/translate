@@ -34,6 +34,19 @@ function setup({
 }
 
 describe("runLocaleMode", () => {
+  it("preserves locale markers inside source JSON", async () => {
+    const source = '{"en":"{target_locale}"}';
+    const state = setup({
+      source,
+      prompt: '{"messages":[{"content":[{"type":"text","text":"{json} to {target_locale}"}]}]}',
+    });
+    state.deps.translateLocaleDep = async ({ promptObj }) => {
+      expect(promptObj.messages[0].content[0].text).toBe(`${source} to fr`);
+      return source;
+    };
+    await expect(runLocaleMode(state.deps)).resolves.toBe(0);
+  });
+
   it("translates locales and preserves the English source", async () => {
     const state = setup({
       prompt:

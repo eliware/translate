@@ -25,7 +25,7 @@ describe("OpenAI module", () => {
         { role: "user", content: [{ type: "text", text: "en" }] },
         {
           role: "user",
-          content: [{ type: "text", text: "Translate this to locale: {target_locale}." }],
+          content: [{ type: "text", text: "Translate this to locale: fr." }],
         },
       ],
       response_format: {},
@@ -59,9 +59,7 @@ describe("OpenAI module", () => {
       presence_penalty: 0,
     });
     expect(result).toBe("translated");
-    expect(promptObj.messages[1].content[0].text).toBe(
-      "Translate this to locale: {target_locale}.",
-    );
+    expect(promptObj.messages[1].content[0].text).toBe("Translate this to locale: fr.");
   });
 
   it("supports prompts without a translatable second message", async () => {

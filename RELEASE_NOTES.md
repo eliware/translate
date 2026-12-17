@@ -9,6 +9,7 @@
 ### Fixed
 
 - Preserve dollar replacement tokens in source JSON sent for translation.
+- Preserve locale markers in source JSON sent for translation.
 
 ## 19.0.0 — 2026-12-13
 

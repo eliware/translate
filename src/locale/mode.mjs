@@ -60,7 +60,7 @@ async function runLocaleMode({
     writeDebugError({ debug, writeDebug, context: "prompt.json", error });
     return 1;
   }
-  if (!injectLocaleJson(prompt, source)) {
+  if (!injectLocaleJson(JSON.parse(JSON.stringify(prompt)), source)) {
     writeError("Invalid prompt.json structure\n");
     writeDebugError({
       debug,
@@ -89,6 +89,7 @@ async function runLocaleMode({
         }
         try {
           const localePrompt = setTargetLocale(JSON.parse(JSON.stringify(prompt)), locale);
+          injectLocaleJson(localePrompt, source);
           const result = await translateLocaleDep({ locale, promptObj: localePrompt, apiKey });
           if (!isLocaleResponse(sourceData, result)) {
             failed = true;

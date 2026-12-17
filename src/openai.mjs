@@ -1,8 +1,7 @@
-import preparePromptForLocale from "./prompts/prepare-target-locale.mjs";
 import OpenAI from "openai";
 
-async function callOpenAI({ promptObj, targetLocale, apiKey, OpenAIDep = OpenAI } = {}) {
-  const { messages } = preparePromptForLocale(promptObj, targetLocale);
+async function callOpenAI({ promptObj, apiKey, OpenAIDep = OpenAI } = {}) {
+  const { messages } = promptObj;
   const client = new OpenAIDep({ apiKey });
   const response = await client.responses.create({
     model: promptObj.model,
