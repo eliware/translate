@@ -1,4 +1,4 @@
-import loadCommandPrompt from "../../src/prompts/command-prompt.mjs";
+import loadCommandPrompt from "../../../src/prompts/command/prompt.mjs";
 
 describe("loadCommandPrompt", () => {
   it("reads and parses the command prompt file", async () => {

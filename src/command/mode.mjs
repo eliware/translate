@@ -1,8 +1,9 @@
-import loadCommandPrompt from "../prompts/command-prompt.mjs";
+import loadCommandPrompt from "../prompts/command/prompt.mjs";
 import findCommandFiles from "./files.mjs";
 import formatCommandResponse from "./response.mjs";
 import writeDebugError from "../cli/error.mjs";
 import pLimit from "../p-limit.mjs";
+import injectCommandJson from "../prompts/command/json.mjs";
 
 const MAX_CONCURRENT_TRANSLATIONS = 5;
 
@@ -84,22 +85,6 @@ async function runCommandMode({
     ),
   );
   return failed ? 1 : 0;
-}
-
-function injectCommandJson(promptObj, json) {
-  if (!promptObj || !Array.isArray(promptObj.messages)) return false;
-  for (const message of promptObj.messages) {
-    for (const part of message?.content || []) {
-      if (part?.type === "text" && typeof part.text === "string" && part.text.includes("{json}")) {
-        part.text = part.text.replace("{json}", json);
-        return true;
-      }
-    }
-  }
-  const first = promptObj.messages[0]?.content?.[0];
-  if (!first || typeof first.text !== "string") return false;
-  first.text += `\n\n${json}`;
-  return true;
 }
 
 export default runCommandMode;
