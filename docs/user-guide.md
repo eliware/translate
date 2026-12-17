@@ -72,6 +72,8 @@ npx translate --yes
 
 Locale mode reads `en-US.json` from the current directory. It reads the package prompt from `prompt.json`. It writes one file for each supported locale. It does not change the source file `en-US.json`.
 
+The CLI preserves literal text such as `{target_locale}` and `$&` when it inserts source JSON into the prompt.
+
 The prompt uses model `gpt-6-luna`. The CLI runs five locale requests at most at one time. It checks each response against the source JSON keys, value types, and array lengths before it writes the response.
 
 Supported locales:
