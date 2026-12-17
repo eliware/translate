@@ -1,6 +1,6 @@
 {
   "name": "@eliware/translate",
-  "version": "19.0.0",
+  "version": "19.2.0",
   "type": "module",
   "description": "Translates locale JSON files and Discord command manifests with OpenAI through a Node.js command-line tool.",
   "keywords": [
@@ -50,7 +50,7 @@
     "openai": "^7.74.0"
   },
   "devDependencies": {
-    "@eliware/test": "^19.0.0"
+    "@eliware/test": "^19.2.0"
   },
   "jest": {
     "testEnvironment": "node",
@@ -106,5 +106,11 @@
       "cli",
       "npm-published"
     ]
+  },
+  "overrides": {
+    "@eliware/test": {
+      "glob": "14.0.9",
+      "minimatch": "^11.0.13"
+    }
   }
 }
