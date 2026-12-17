@@ -6,6 +6,10 @@
 
 - Update the shared validation dependency and its scoped package overrides.
 
+### Fixed
+
+- Preserve dollar replacement tokens in source JSON sent for translation.
+
 ## 19.0.0 — 2026-12-13
 
 ### Changed

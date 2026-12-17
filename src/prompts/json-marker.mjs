@@ -5,7 +5,7 @@ function replaceJsonMarkers(messages, json, replaceAll = false) {
       if (part?.type !== "text" || typeof part.text !== "string" || !part.text.includes("{json}")) {
         continue;
       }
-      part.text = part.text.replace("{json}", json);
+      part.text = part.text.replace("{json}", () => json);
       replaced = true;
       if (!replaceAll) return true;
     }

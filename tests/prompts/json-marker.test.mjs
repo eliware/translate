@@ -1,6 +1,13 @@
 import replaceJsonMarkers from "../../src/prompts/json-marker.mjs";
 
 describe("replaceJsonMarkers", () => {
+  it("preserves replacement tokens in source JSON", () => {
+    const messages = [{ content: [{ type: "text", text: "{json}" }] }];
+    const json = '{"price":"$& $` $\'"}';
+    expect(replaceJsonMarkers(messages, json)).toBe(true);
+    expect(messages[0].content[0].text).toBe(json);
+  });
+
   it("replaces the first marker and stops when replaceAll is false", () => {
     const messages = [
       { content: [{ type: "text", text: "first {json}" }] },
