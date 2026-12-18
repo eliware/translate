@@ -70,7 +70,7 @@ Then run the translation:
 npx translate --yes
 ```
 
-Locale mode reads `en-US.json` from the current directory. It reads the package prompt from `prompt.json`. It writes one file for each supported locale. It does not change the source file `en-US.json`.
+Locale mode reads the JSON object in `en-US.json` from the current directory. It rejects other JSON values before preview or translation. It reads the package prompt from `prompt.json`. It writes one file for each supported locale and preserves `en-US.json`.
 
 The CLI preserves literal text such as `{target_locale}` and `$&` when it inserts source JSON into the prompt.
 

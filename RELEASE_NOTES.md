@@ -8,7 +8,8 @@
 
 ### Fixed
 
-- Preserve the English source file and reject non-object locale input before translation.
+- Preserve the English source file during locale translation.
+- Reject non-object locale input before preview or translation.
 
 ## 19.2.0 — 2026-12-16
 
