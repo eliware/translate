@@ -1,8 +1,20 @@
+import { jest } from "@jest/globals";
 import createProgressBar from "../src/progress.mjs";
-import "../test-fixtures/progress.test.mjs";
 
-describe("progress module", () => {
-  it("exports the progress bar factory", () => {
-    expect(typeof createProgressBar).toBe("function");
+describe("createProgressBar", () => {
+  it("writes progress to output", () => {
+    const output = { write: jest.fn() };
+    const bar = createProgressBar(2, output);
+    bar.update("fr");
+    expect(output.write).toHaveBeenCalledWith(expect.stringContaining("1/2 (fr)"));
+    bar.update("de");
+    expect(output.write).toHaveBeenCalledWith("\nAll translations complete.\n");
+  });
+
+  it("uses process stdout when output is omitted", () => {
+    const write = jest.spyOn(process.stdout, "write").mockReturnValue(true);
+    createProgressBar(1).update("fr");
+    expect(write).toHaveBeenCalled();
+    write.mockRestore();
   });
 });
