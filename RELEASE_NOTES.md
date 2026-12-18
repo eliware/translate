@@ -1,5 +1,11 @@
 # Release Notes
 
+## 20.1.0 — 2026-12-16
+
+### Changed
+
+- Update the shared runtime and validation packages.
+
 ## 19.2.0 — 2026-12-16
 
 ### Changed
