@@ -1,3 +1,4 @@
+import isRecord from "../record.mjs";
 import injectLocaleJson from "../prompts/locale-prompt.mjs";
 import preparePromptForLocale from "../prompts/prepare-target-locale.mjs";
 import pLimit from "../p-limit.mjs";
@@ -43,6 +44,10 @@ async function runLocaleMode({
     });
     return 1;
   }
+  if (!isRecord(sourceData)) {
+    writeError("en-US.json must contain a JSON object\n");
+    return 1;
+  }
   if (dryRun) {
     for (const locale of locales) {
       if (locale !== "en-US") writeInfo(`Target file: ${locale}.json\n`);
@@ -77,13 +82,6 @@ async function runLocaleMode({
     locales.map((locale) =>
       limit(async () => {
         if (locale === "en-US") {
-          try {
-            await fsDep.writeFile(sourcePath, source);
-          } catch (error) {
-            failed = true;
-            writeError("Failed to write en-US.json\n");
-            writeDebugError({ debug, writeDebug, context: "en-US.json", error });
-          }
           progress.update(locale);
           return;
         }

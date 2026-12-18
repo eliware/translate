@@ -54,12 +54,7 @@ describe("runLocaleMode", () => {
     });
     state.deps.locales = ["fr", "en-US"];
     await expect(runLocaleMode(state.deps)).resolves.toBe(0);
-    expect(state.writes).toEqual(
-      expect.arrayContaining([
-        ["/target/fr.json", '{"en":"Hello"}'],
-        ["/target/en-US.json", '{"en":"Hello"}'],
-      ]),
-    );
+    expect(state.writes).toEqual(expect.arrayContaining([["/target/fr.json", '{"en":"Hello"}']]));
     expect(state.updates).toEqual(expect.arrayContaining(["fr", "en-US"]));
   });
 
@@ -129,15 +124,29 @@ describe("runLocaleMode", () => {
     expect(state.updates).toContain("fr");
   });
 
-  it("reports a failed write to the English source", async () => {
+  it("never writes the English source", async () => {
     const state = setup();
     state.deps.locales = ["en-US"];
-    state.deps.fsDep.writeFile = async () => {
-      throw Error("write failed");
-    };
-    await expect(runLocaleMode(state.deps)).resolves.toBe(1);
-    expect(state.errors).toContain("Failed to write en-US.json\n");
+    await expect(runLocaleMode(state.deps)).resolves.toBe(0);
+    expect(state.writes).toEqual([]);
     expect(state.updates).toContain("en-US");
+  });
+
+  it("rejects non-object source JSON before preview or translation", async () => {
+    for (const source of ["null", "[]", '"text"', "42"]) {
+      for (const dryRun of [true, false]) {
+        const state = setup({ source });
+        state.deps.dryRun = dryRun;
+        let calls = 0;
+        state.deps.translateLocaleDep = async () => {
+          calls += 1;
+        };
+        await expect(runLocaleMode(state.deps)).resolves.toBe(1);
+        expect(state.errors).toContain("en-US.json must contain a JSON object\n");
+        expect(state.writes).toEqual([]);
+        expect(calls).toBe(0);
+      }
+    }
   });
 
   it("rejects non-JSON model responses without writing a locale file", async () => {

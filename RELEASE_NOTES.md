@@ -6,6 +6,10 @@
 
 - Update the shared runtime and validation packages.
 
+### Fixed
+
+- Preserve the English source file and reject non-object locale input before translation.
+
 ## 19.2.0 — 2026-12-16
 
 ### Changed
