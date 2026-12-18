@@ -1,4 +1,4 @@
-import isRecord from "./record.mjs";
+import isRecord from "../record.mjs";
 
 function mergeLocalizations(source, translated) {
   const localizations = isRecord(source) ? source : {};

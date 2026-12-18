@@ -1,5 +1,5 @@
 import mergeCommandOptions from "./option-merge.mjs";
-import isRecord from "./record.mjs";
+import isRecord from "../record.mjs";
 import validateCommand from "./validation.mjs";
 
 function formatCommandResponse(result, source) {

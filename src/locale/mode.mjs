@@ -1,5 +1,5 @@
 import injectLocaleJson from "../prompts/locale-prompt.mjs";
-import setTargetLocale from "../prompts/target-locale.mjs";
+import preparePromptForLocale from "../prompts/prepare-target-locale.mjs";
 import pLimit from "../p-limit.mjs";
 import isLocaleResponse from "./response.mjs";
 import writeDebugError from "../cli/error.mjs";
@@ -88,7 +88,7 @@ async function runLocaleMode({
           return;
         }
         try {
-          const localePrompt = setTargetLocale(JSON.parse(JSON.stringify(prompt)), locale);
+          const localePrompt = preparePromptForLocale(prompt, locale);
           injectLocaleJson(localePrompt, source);
           const result = await translateLocaleDep({ locale, promptObj: localePrompt, apiKey });
           if (!isLocaleResponse(sourceData, result)) {

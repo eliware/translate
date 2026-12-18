@@ -1,6 +1,4 @@
-function isRecord(value) {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
-}
+import isRecord from "../record.mjs";
 
 function hasSameShape(source, translated) {
   if (Array.isArray(source)) {

@@ -1,4 +1,4 @@
-import isRecord from "./record.mjs";
+import isRecord from "../record.mjs";
 import mergeLocalizations from "./localizations.mjs";
 
 function mergeCommandFields(source, translated, allowDescriptionLocalizations = true) {

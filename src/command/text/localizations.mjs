@@ -1,5 +1,5 @@
 import locales from "../../locales.mjs";
-import isRecord from "../record.mjs";
+import isRecord from "../../record.mjs";
 import validateText from "./values.mjs";
 
 const supportedLocales = new Set([...locales, "en-US"]);

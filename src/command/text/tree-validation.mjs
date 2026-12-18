@@ -1,4 +1,4 @@
-import isRecord from "../record.mjs";
+import isRecord from "../../record.mjs";
 import collectLocalizationIssues from "./localizations.mjs";
 import validateText from "./values.mjs";
 

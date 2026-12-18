@@ -1,4 +1,4 @@
-import isRecord from "./record.mjs";
+import isRecord from "../record.mjs";
 
 function validateContextCommand(command) {
   if (!isRecord(command)) return [];

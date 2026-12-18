@@ -1,4 +1,4 @@
-import isRecord from "./record.mjs";
+import isRecord from "../record.mjs";
 import mergeCommandFields from "./fields.mjs";
 
 function mergeCommandOptions(source, translated, isRoot = true) {
