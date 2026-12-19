@@ -1,3 +1,4 @@
+import atomicWriteFile from "../atomic-write.mjs";
 import loadCommandPrompt from "../prompts/command/prompt.mjs";
 import findCommandFiles from "./files.mjs";
 import formatCommandResponse from "./response.mjs";
@@ -75,7 +76,7 @@ async function runCommandMode({
             writeDebugError({ debug, writeDebug, context: name, error });
             return;
           }
-          await fsDep.writeFile(filePath, output, "utf8");
+          await atomicWriteFile(fsDep, filePath, output);
         } catch (error) {
           failed = true;
           writeError(`Failed to translate command file ${name}\n`);

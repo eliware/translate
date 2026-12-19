@@ -1,3 +1,4 @@
+import atomicWriteFile from "../atomic-write.mjs";
 import isRecord from "../record.mjs";
 import injectLocaleJson from "../prompts/locale-prompt.mjs";
 import preparePromptForLocale from "../prompts/prepare-target-locale.mjs";
@@ -101,7 +102,7 @@ async function runLocaleMode({
             progress.update(locale);
             return;
           }
-          await fsDep.writeFile(pathDep.join(cwd, `${locale}.json`), result);
+          await atomicWriteFile(fsDep, pathDep.join(cwd, `${locale}.json`), result);
         } catch (error) {
           failed = true;
           writeError(`Failed to translate ${locale}\n`);

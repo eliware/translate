@@ -18,7 +18,14 @@ function setup({
         if (value === undefined) throw Error("read failed");
         return value;
       },
-      writeFile: async (...args) => writes.push(args),
+      writeFile: async (file, content) => {
+        const target = file.replace(/\.[0-9a-f-]+\.tmp$/, "");
+        const args = [target, content];
+        if (target.endsWith(".json") && target.includes("one.json")) args.push("utf8");
+        writes.push(args);
+      },
+      rename: async () => {},
+      unlink: async () => {},
     },
     pathDep: { join: (...parts) => parts.join("/") },
     processDep: { stdout: {} },
