@@ -66,6 +66,7 @@ Preview runs do not require an API key. The CLI reads `.env` from the package ro
 
 | Command                         | Purpose                                                                   |
 | ------------------------------- | ------------------------------------------------------------------------- |
+| `translate`                     | Show usage without reading configuration or calling OpenAI.               |
 | `translate --help`              | Show usage without reading configuration or calling OpenAI.               |
 | `translate --version`           | Show the package version without reading configuration or calling OpenAI. |
 | `translate --dry-run`           | List target files without API calls or writes.                            |
