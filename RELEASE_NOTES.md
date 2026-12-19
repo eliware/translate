@@ -5,6 +5,11 @@
 ### Changed
 
 - Update the OpenAI SDK and shared runtime and validation packages.
+- Document that `translate` without arguments shows help.
+
+### Fixed
+
+- Write translations to temporary files before replacing destination files.
 
 ## 20.1.0 — 2026-12-16
 
