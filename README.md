@@ -60,7 +60,7 @@ Keep API keys and private locale data out of Git.
 ## Configuration
 
 Set `OPENAI_API_KEY` in `.env`. The value has no default and is required for write runs.
-Preview runs do not require an API key. The CLI reads `.env` from the package root.
+Preview runs do not require an API key. Write runs require `.env` in the package root. The process environment can supply the key.
 
 ## Commands
 
