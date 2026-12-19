@@ -1,4 +1,4 @@
-version: "20.1"
+version: "21.0"
 description: Defines repository-specific requirements for @eliware/translate.
 directives:
   - id: E-2060.0
